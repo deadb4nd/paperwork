@@ -1,0 +1,8 @@
+{
+  "plugins": {
+    "vague.nvim": {
+      "rev": "8ee15ea4505d64ede559ff1cb112582a6f2ea138",
+      "src": "https://github.com/vague-theme/vague.nvim"
+    }
+  }
+}

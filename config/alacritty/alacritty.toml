@@ -1,0 +1,48 @@
+# Catppuccin Mocha Blue — Alacritty
+# Based on https://github.com/catppuccin/alacritty
+
+[general]
+import = ["~/.config/alacritty/starless.toml"]
+live_config_reload = true
+
+[window]
+opacity = 1
+startup_mode = "Maximized"
+dynamic_title = true
+dynamic_padding = true
+padding = { x = 14, y = 14 }
+
+[font]
+size = 17.5
+normal = { family = "FiraCode Nerd Font Mono", style = "Regular" }
+bold = { family = "FiraCode Nerd Font Mono", style = "Bold" }
+italic = { family = "FiraCode Nerd Font Mono", style = "Italic" }
+bold_italic = { family = "FiraCode Nerd Font Mono", style = "Bold Italic" }
+offset = { x = 0, y = 1 }
+
+[cursor]
+style = { shape = "Block", blinking = "Off" }
+unfocused_hollow = true
+thickness = 0.15
+
+[scrolling]
+history = 50000
+multiplier = 3
+
+[mouse]
+hide_when_typing = true
+
+[selection]
+save_to_clipboard = true
+semantic_escape_chars = ",│`|:\"' ()[]{}<>\t"
+
+[terminal]
+osc52 = "CopyPaste"
+
+[[hints.enabled]]
+command = "xdg-open"
+hyperlinks = true
+post_processing = true
+persist = false
+mouse.enabled = true
+binding = { key = "U", mods = "Control|Shift" }
