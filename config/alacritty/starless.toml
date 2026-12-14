@@ -1,66 +1,68 @@
-# Starless - from ~/.config/nvim/lua/starless.lua
+# Hybrid — based on w0ng/hybrid and HoNamDuong/hybrid.nvim
+# Matches the Neovim colorscheme and ~/.zshrc palette.
+
 [colors.primary]
-background = "#1D2129"
-foreground = "#EAF0FA"
-dim_foreground = "#B8C4D6"
-bright_foreground = "#EAF0FA"
+background = "#1d1f21"
+foreground = "#c5c8c6"
+dim_foreground = "#707880"
+bright_foreground = "#eaeaea"
 
 [colors.cursor]
-text = "#1D2129"
-cursor = "#64B5FF"
+text = "#1d1f21"
+cursor = "#c5c8c6"
 
 [colors.vi_mode_cursor]
-text = "#1D2129"
-cursor = "#C7A6FF"
+text = "#1d1f21"
+cursor = "#f0c674"
 
 [colors.search.matches]
-foreground = "#1D2129"
-background = "#EBCB8B"
+foreground = "#1d1f21"
+background = "#de935f"
 
 [colors.search.focused_match]
-foreground = "#1D2129"
-background = "#97D4A6"
+foreground = "#1d1f21"
+background = "#b5bd68"
 
 [colors.footer_bar]
-foreground = "#1D2129"
-background = "#B8C4D6"
+foreground = "#1d1f21"
+background = "#707880"
 
 [colors.hints.start]
-foreground = "#1D2129"
-background = "#F5C46F"
+foreground = "#1d1f21"
+background = "#f0c674"
 
 [colors.hints.end]
-foreground = "#1D2129"
-background = "#B8C4D6"
+foreground = "#1d1f21"
+background = "#c5c8c6"
 
 [colors.selection]
-text = "#EAF0FA"
-background = "#334056"
+text = "#c5c8c6"
+background = "#373b41"
 
 [colors.normal]
-black = "#343F52"
-red = "#FF869A"
-green = "#97D4A6"
-yellow = "#EBCB8B"
-blue = "#64B5FF"
-magenta = "#C7A6FF"
-cyan = "#79D7E3"
-white = "#B8C4D6"
+black = "#373b41"
+red = "#cc6666"
+green = "#b5bd68"
+yellow = "#f0c674"
+blue = "#81a2be"
+magenta = "#b294bb"
+cyan = "#8abeb7"
+white = "#c5c8c6"
 
 [colors.bright]
-black = "#566176"
-red = "#FF869A"
-green = "#97D4A6"
-yellow = "#F5C46F"
-blue = "#82C4FF"
-magenta = "#C7A6FF"
-cyan = "#79D7E3"
-white = "#EAF0FA"
+black = "#707880"
+red = "#d54e53"
+green = "#b9ca4a"
+yellow = "#e7c547"
+blue = "#7aa6da"
+magenta = "#c397d8"
+cyan = "#70c0b1"
+white = "#eaeaea"
 
 [[colors.indexed_colors]]
 index = 16
-color = "#F5C46F"
+color = "#de935f"
 
 [[colors.indexed_colors]]
 index = 17
-color = "#8FBCE6"
+color = "#7aa6da"
