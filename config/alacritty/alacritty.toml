@@ -1,7 +1,7 @@
 # Hybrid — matched to the Neovim colorscheme and ~/.zshrc palette
 
 [general]
-import = ["~/.config/alacritty/hybrid.toml"]
+import = ["~/.config/alacritty/catppuccin-mocha.toml"]
 live_config_reload = true
 
 [window]
