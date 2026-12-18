@@ -9,6 +9,8 @@ export FZF_BASE="${FZF_BASE:-/usr}"
 export ZSH="$HOME/.oh-my-zsh"
 export PATH="$HOME/.nimble/bin:$HOME/bin:/usr/local/bin:$PATH"
 export PATH="$PATH:$HOME/.cargo/bin"
+typeset -U path  # keep PATH unique when the same tools exist in several places
+_is_mac() { [[ "$OSTYPE" == darwin* ]]; }
 
 export ANDROID_HOME="$HOME/Android/sdk"
 export PATH="$PATH:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator"
@@ -39,7 +41,9 @@ fi
 # OH-MY-ZSH CORE
 # ============================================
 
-ZSH_THEME="agnoster"
+# Custom prompt is built below; don't let an oh-my-zsh theme paint over it.
+# Set ZSH_USE_STARSHIP=1 to opt into starship instead.
+ZSH_THEME=""
 
 CASE_SENSITIVE="false"
 HYPHEN_INSENSITIVE="true"
@@ -77,61 +81,62 @@ sudo
 history
 extract
 z
-fzf
 )
-# These three are NOT bundled with oh-my-zsh — they must be cloned into
-# $ZSH_CUSTOM/plugins/. Only enable them if they're actually present,
-# otherwise oh-my-zsh throws a "plugin not found" error on every new shell.
-
+# These are NOT bundled with oh-my-zsh — only enable if present.
 _zsh_custom_dir="${ZSH_CUSTOM:-$ZSH/custom}"
-for _optional_plugin in zsh-completions zsh-autosuggestions zsh-syntax-highlighting; do
+for _optional_plugin in zsh-completions zsh-autosuggestions zsh-syntax-highlighting you-should-use; do
 if [[ -d "$_zsh_custom_dir/plugins/$_optional_plugin" ]]; then
 plugins+=("$_optional_plugin")
 fi
 done
 unset _optional_plugin _zsh_custom_dir
 
+# you-should-use: only nag for aliases you actually have
+export YSU_MESSAGE_POSITION="after"
+export YSU_HARDCORE=0
+export YSU_MODE=BESTMATCH
+
 source $ZSH/oh-my-zsh.sh
 
-# Starless palette (from ~/.config/nvim/lua/starless.lua)
-_h_bg0="#1D2129"
-_h_bg1="#232A35"
-_h_bg2="#2A3342"
-_h_bg3="#343F52"
-_h_bg4="#262F3D"
-_h_bg5="#313C4F"
-_h_bg6="#334056"
-_h_fg="#EAF0FA"
-_h_fg_dim="#B8C4D6"
-_h_red="#FF869A"
-_h_green="#97D4A6"
-_h_green2="#97D4A6"
-_h_yellow="#EBCB8B"
-_h_blue="#64B5FF"
-_h_pink="#C7A6FF"
-_h_aqua="#79D7E3"
-_h_orange="#F5C46F"
-_h_gray="#B8C4D6"
-_h_ash="#6C7A92"
-_h_violet="#C7A6FF"
-_h_gold="#64B5FF"
-_h_amber="#EBCB8B"
-_h_ember="#97D4A6"
-_h_fire="#FF869A"
-_h_sun="#F5C46F"
-_h_moss="#97D4A6"
-_h_lagoon="#79D7E3"
-_h_slate="#8FBCE6"
-_h_plum="#C7A6FF"
-_h_rose="#FF869A"
-_h_comment="#6C7A92"
-_h_hover="#313C4F"
-_h_raised="#232A35"
-_h_sel="#334056"
-_h_cobalt="#64B5FF"
-_h_ice="#89dceb"
-_h_sage="#a6e3a1"
-_h_fn="#F5C46F"
+# Hybrid palette (w0ng hybrid / HoNamDuong hybrid.nvim)
+_h_bg0="#1d1f21"
+_h_bg1="#24272a"
+_h_bg2="#2b2e32"
+_h_bg3="#373b41"
+_h_bg4="#212426"
+_h_bg5="#2e3237"
+_h_bg6="#373b41"
+_h_fg="#c5c8c6"
+_h_fg_dim="#a3a6a4"
+_h_red="#cc6666"
+_h_green="#b5bd68"
+_h_green2="#b9ca4a"
+_h_yellow="#f0c674"
+_h_blue="#81a2be"
+_h_pink="#b294bb"
+_h_aqua="#8abeb7"
+_h_orange="#de935f"
+_h_gray="#a3a6a4"
+_h_ash="#707880"
+_h_violet="#b294bb"
+_h_gold="#f0c674"
+_h_amber="#f0c674"
+_h_ember="#b5bd68"
+_h_fire="#cc6666"
+_h_sun="#de935f"
+_h_moss="#b5bd68"
+_h_lagoon="#8abeb7"
+_h_slate="#81a2be"
+_h_plum="#b294bb"
+_h_rose="#cc6666"
+_h_comment="#707880"
+_h_hover="#2e3237"
+_h_raised="#24272a"
+_h_sel="#373b41"
+_h_cobalt="#81a2be"
+_h_ice="#8abeb7"
+_h_sage="#b5bd68"
+_h_fn="#f0c674"
 
 export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=$_h_comment"
 export ZSH_AUTOSUGGEST_STRATEGY=(history completion)
@@ -141,12 +146,12 @@ autoload -Uz vcs_info
 autoload -Uz add-zsh-hook
 add-zsh-hook precmd vcs_info
 
-zstyle ':vcs_info:' enable git
-zstyle ':vcs_info:git:' check-for-changes true
-zstyle ':vcs_info:git:' stagedstr '+'
-zstyle ':vcs_info:git:' unstagedstr '!'
-zstyle ':vcs_info:git:' formats "%F{$_h_gold}%b%f%F{$_h_comment}%m%f%F{$_h_ember}%u%f%F{$_h_moss}%c%f"
-zstyle ':vcs_info:git:' actionformats "%F{$_h_gold}%b%f|%F{$_h_fire}%a%f%F{$_h_comment}%m%f%F{$_h_ember}%u%f%F{$_h_moss}%c%f"
+zstyle ':vcs_info:*' enable git
+zstyle ':vcs_info:git:*' check-for-changes true
+zstyle ':vcs_info:git:*' stagedstr '+'
+zstyle ':vcs_info:git:*' unstagedstr '!'
+zstyle ':vcs_info:git:*' formats "%F{$_h_gold}%b%f%F{$_h_comment}%m%f%F{$_h_ember}%u%f%F{$_h_moss}%c%f"
+zstyle ':vcs_info:git:*' actionformats "%F{$_h_gold}%b%f|%F{$_h_fire}%a%f%F{$_h_comment}%m%f%F{$_h_ember}%u%f%F{$_h_moss}%c%f"
 zstyle ':vcs_info:git*+set-message:*' hooks git-untracked
 
 +vi-git-untracked() {
@@ -217,71 +222,68 @@ else
 _ssh_indicator=""
 fi
 
-PROMPT='%F{$_h_bg3}╭─%f ${_ssh_indicator}%F{$_h_fg}0xSxtrless%f %F{$_h_bg3}│%f %F{$_h_cobalt}${ICO_DIR}%~%f${_mission_seg}${_git_segment}
-%F{$_h_bg3}╰─%f %(?.%F{$_h_cobalt}${ICO_ARROW}%f.%F{$_h_rose}${ICO_ARROW}%f) '
+PROMPT='%F{$_h_bg3}╭%f ${_ssh_indicator}%F{$_h_fg}0xSxtrless%f %F{$_h_bg3}·%f %F{$_h_cobalt}${ICO_DIR}%~%f${_mission_seg}${_git_segment}
+%F{$_h_bg3}╰%f %(?.%F{$_h_sage}${ICO_ARROW}%f.%F{$_h_rose}${ICO_ARROW}%f) '
 
 RPROMPT='%F{$_h_sage}${VIRTUAL_ENV:+${ICO_VENV}${VIRTUAL_ENV:t} }%f%(1j.%F{$_h_amber}${ICO_JOBS}%j%f .)%F{$_h_cobalt}${ICO_HEART}%f %F{$_h_comment}%D{%H:%M}%f'
 
 if command -v fzf &>/dev/null; then
-[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
-export FZF_DEFAULT_OPTS="--height=70% --layout=reverse --border=rounded --margin=0,1 --info=inline --prompt='▸ ' --pointer='◆' --marker='✓' --separator='─' --scrollbar='│' \
-  --color=bg+:#2A3342,bg:#1D2129,spinner:#F5C46F,hl:#64B5FF \
-  --color=fg:#EAF0FA,header:#64B5FF,info:#6C7A92,pointer:#64B5FF \
-  --color=marker:#97D4A6,fg+:#EAF0FA,prompt:#64B5FF,hl+:#82C4FF \
-  --color=border:#343F52,label:#B8C4D6"
-if command -v fd &>/dev/null; then
-export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git'
-export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
-fi
-# Preview panes — additive, keeps the palette above intact.
-export FZF_CTRL_T_OPTS="--preview 'if [ -d {} ]; then eza -lah --group-directories-first --icons {} 2>/dev/null; else bat --color=always --style=numbers --line-range=:80 {} 2>/dev/null; fi'"
-export FZF_ALT_C_OPTS="--preview 'eza -lah --group-directories-first --icons {} 2>/dev/null'"
-export FZF_CTRL_R_OPTS="--preview 'echo {}' --preview-window hidden:wrap"
+  # Load completions + keybindings (Debian/Parrot paths, then common fallbacks)
+  [ -f /usr/share/doc/fzf/examples/key-bindings.zsh ] && source /usr/share/doc/fzf/examples/key-bindings.zsh
+  [ -f /usr/share/doc/fzf/examples/completion.zsh ] && source /usr/share/doc/fzf/examples/completion.zsh
+  [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 
-# ── KEY REROUTE ────────────────────────────────────────────────────
-# fzf's own key-bindings put ^T (files) and Alt-C (cd) on the widgets;
-# this session prefers ^F / Alt-F (the widget env var names stay
-# FZF_CTRL_T_* / FZF_ALT_C_* because the widgets read those by name).
-for _km in emacs viins vicmd; do
+  export FZF_DEFAULT_OPTS="--height=70% --layout=reverse --border=rounded --margin=0,1 --info=inline --prompt='▸ ' --pointer='◆' --marker='✓' --separator='─' --scrollbar='│' \
+    --color=bg+:#2b2e32,bg:#1d1f21,spinner:#de935f,hl:#81a2be \
+    --color=fg:#c5c8c6,header:#81a2be,info:#707880,pointer:#81a2be \
+    --color=marker:#b5bd68,fg+:#eaeaea,prompt:#81a2be,hl+:#7aa6da \
+    --color=border:#373b41,label:#a3a6a4,gutter:#1d1f21"
+  if command -v fd &>/dev/null; then
+    export FZF_DEFAULT_COMMAND='fd --type f --hidden --follow --exclude .git'
+    export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+    export FZF_ALT_C_COMMAND='fd --type d --hidden --follow --exclude .git'
+  fi
+  # Preview panes
+  export FZF_CTRL_T_OPTS="--preview 'if [ -d {} ]; then eza -lah --group-directories-first --icons --color=always {} 2>/dev/null | head -200; else bat --color=always --style=numbers --line-range=:120 {} 2>/dev/null; fi' --preview-window=right:55%:wrap"
+  export FZF_ALT_C_OPTS="--preview 'eza --tree --level=2 --icons --color=always {} 2>/dev/null | head -120' --preview-window=right:55%"
+  export FZF_CTRL_R_OPTS="--preview 'echo {}' --preview-window=down:3:wrap:hidden --bind ?:toggle-preview"
+
+  # Key reroute: ^F (files) / Alt-F (cd)
+  for _km in emacs viins vicmd; do
     bindkey -M "$_km" -r '^T' 2>/dev/null
-    bindkey -M "$_km" -r '\ec' 2>/dev/null
+    bindkey -M "$_km" -r '\ef' 2>/dev/null
     bindkey -M "$_km" '^F' fzf-file-widget
     bindkey -M "$_km" '\ef' fzf-cd-widget
-done
-unset _km
-
-# ── CHEATSHEET ───────────────────────────────────────────────────
-# Alt-H → cheatsheet in less (also bound in tmux :prefix ?)
-zle -N _show_cheatsheet
-_show_cheatsheet() {
-    zle -K main
-    less -R -X "$HOME/.config/starless-cheatsheet"
-    zle reset-prompt
-}
-for _km in emacs viins; do
-    bindkey -M "$_km" '\eh' _show_cheatsheet
-done
-unset _km
-
+  done
+  unset _km
 fi
 
 if command -v zoxide &>/dev/null; then
 eval "$(zoxide init zsh --cmd cd)"
 fi
 
-export BAT_THEME="Starless"
+export BAT_THEME="Hybrid"
 export BAT_STYLE="numbers,changes,header"
-export EZA_COLORS='di=38;2;100;181;255:ln=38;2;121;215;227:ex=38;2;151;212;166:fi=38;2;234;240;250:pi=38;2;235;203;139:so=38;2;199;166;255:bd=38;2;245;198;111:cd=38;2;245;198;111:or=38;2;255;134;154:*.md=38;2;121;215;227:*.py=38;2;245;198;111:*.go=38;2;121;215;227:*.json=38;2;199;166;255:*.toml=38;2;199;166;255:*.yaml=38;2;199;166;255:*.yml=38;2;199;166;255:*.lua=38;2;100;181;255:*.ex=38;2;199;166;255:*.exs=38;2;199;166;255:*.heex=38;2;121;215;227'
+export EZA_COLORS='di=38;2;129;162;190:ln=38;2;138;190;183:ex=38;2;181;189;104:fi=38;2;197;200;198:pi=38;2;240;198;116:so=38;2;178;148;187:bd=38;2;222;147;95:cd=38;2;222;147;95:or=38;2;204;102;102:*.md=38;2;138;190;183:*.py=38;2;222;147;95:*.go=38;2;138;190;183:*.json=38;2;178;148;187:*.toml=38;2;178;148;187:*.yaml=38;2;178;148;187:*.yml=38;2;178;148;187:*.lua=38;2;129;162;190:*.ex=38;2;178;148;187:*.exs=38;2;178;148;187:*.heex=38;2;138;190;183'
 export LS_COLORS="$EZA_COLORS"
-export MANPAGER="sh -c 'col -bx | bat -l man -p --theme=\"Starless\" 2>/dev/null || col -bx'"
+export MANPAGER="sh -c 'col -bx | bat -l man -p --theme=\"Hybrid\" 2>/dev/null || less -R'"
 export MANROFFOPT="-c"
+export LESS='-R --mouse --wheel-lines=3'
+export PAGER='less -R'
+
+# ripgrep defaults
+export RIPGREP_CONFIG_PATH="$HOME/.config/ripgrep/config"
 
 if command -v eza &>/dev/null; then
+alias ls='eza --group-directories-first --icons'
 alias l='eza -lah --group-directories-first --icons --git'
 alias ll='eza -lh --group-directories-first --icons --git'
+alias la='eza -a --group-directories-first --icons'
 alias lt='eza -lah --sort=modified --group-directories-first --icons --git'
 alias lS='eza -lah --sort=size --group-directories-first --icons --git'
 alias tree='eza --tree --level=2 --icons --git'
+alias t2='eza --tree --level=2 --icons --git'
+alias t3='eza --tree --level=3 --icons --git'
 else
 alias l='ls -lah --group-directories-first'
 alias ll='ls -lh --group-directories-first'
@@ -290,23 +292,44 @@ alias lS='ls -lahS --group-directories-first'
 fi
 
 if command -v batcat &>/dev/null; then
-alias cat='batcat --paging=never --theme="Catppuccin Mocha" --style=plain'
+alias cat='batcat --paging=never --theme="Hybrid" --style=plain'
 elif command -v bat &>/dev/null; then
-alias cat='bat --paging=never --theme="Catppuccin Mocha" --style=plain'
+alias cat='bat --paging=never --theme="Hybrid" --style=plain'
 fi
 
-alias velo="cd /home/itz_4ura/Documents/PlatformIO/Projects/velo_box && vim ."
+if [[ -d "$HOME/Documents/PlatformIO/Projects/velo_box" ]]; then
+  alias velo="cd $HOME/Documents/PlatformIO/Projects/velo_box && vim ."
+fi
 
 alias ..='cd ..'
 alias ...='cd ../..'
+alias ....='cd ../../..'
 alias mkdir='mkdir -pv'
+mkcd() { mkdir -p -- "$1" && cd -- "$1"; }
 
 alias cp='cp -iv'
 alias mv='mv -iv'
 alias rm='rm -Iv'
 alias ln='ln -iv'
 
-alias ports='ss -tulanp'
+# quick edits / nav
+if command -v xdg-open &>/dev/null; then alias o='xdg-open'
+elif command -v open &>/dev/null; then alias o='open'
+fi
+alias cls='clear'
+alias h='history 1'
+alias j='jobs -l'
+alias path='echo -e ${PATH//:/\\n}'
+alias now='date +"%Y-%m-%d %H:%M:%S"'
+alias week='date +%V'
+
+if command -v ss &>/dev/null; then
+  alias ports='ss -tulanp'
+  alias ns='ss -tulpn'
+elif command -v lsof &>/dev/null; then
+  alias ports='lsof -nP -iTCP -sTCP:LISTEN'
+  alias ns='lsof -nP -i -P'
+fi
 alias portsl='lsof -i -P -n'
 alias myip='curl -s https://ipinfo.io/ip'
 alias digx='dig +short'
@@ -326,11 +349,19 @@ alias hud='(starless-hud &>/dev/null &)'
 
 alias gs='git status -sb'
 alias ga='git add'
+alias gaa='git add -A'
 alias gc='git commit -v'
+alias gcm='git commit -m'
 alias gp='git push'
+alias gpl='git pull --rebase'
 alias gl='git log --oneline --graph --decorate -20'
+alias gll='git log --graph --pretty=format:"%C(#81a2be)%h%Creset %C(#b5bd68)%s%Creset %C(#707880)%cr %an%Creset" -20'
 alias gd='git diff'
 alias gds='git diff --staged'
+alias gb='git branch -vv'
+alias gco='git checkout'
+alias gsw='git switch'
+alias lg='lazygit'
 
 alias bbemu='VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/intel_icd.x86_64.json emulator -avd bugbounty -writable-system -snapshot bugbounty_burp -no-snapshot-save -skin 720x1280'
 alias bbemu-headless='emulator -avd bugbounty -writable-system -snapshot bugbounty_clean -no-snapshot-save -gpu swiftshader_indirect -no-window -no-boot-anim & sleep 15 && scrcpy -s emulator-5554'
@@ -343,23 +374,37 @@ alias scan-ping='nmap -sn' # host discovery
 fi
 
 if command -v nc &>/dev/null; then
-listen() { nc -lvnp "${1:-4444}"; } # reverse-shell catcher
+listen() { # reverse-shell catcher (BSD nc has no -p with -l)
+  if _is_mac; then nc -lv "${1:-4444}"; else nc -lvnp "${1:-4444}"; fi
+}
 fi
 
 if command -v openssl &>/dev/null; then
 cert() { echo | openssl s_client -connect "${1:?usage: cert HOST [PORT]}":${2:-443} 2>/dev/null | openssl x509 -noout -text 2>/dev/null; }
 fi
 
-alias ns='ss -tulpn'
-alias ipa='ip -br -c a'
-alias myroutes='ip route'
+if command -v ip &>/dev/null; then
+  alias ipa='ip -br -c a'
+  alias myroutes='ip route'
+else
+  alias ipa='ifconfig'
+  alias myroutes='netstat -rn -f inet'
+fi
 
 b64e() { printf '%s' "$1" | base64; }
 b64d() { printf '%s' "$1" | base64 -d; printf '\n'; }
 urlenc() { python3 -c 'import urllib.parse,sys; print(urllib.parse.quote(sys.argv[1]))' "$1"; }
 urldec() { python3 -c 'import urllib.parse,sys; print(urllib.parse.unquote(sys.argv[1]))' "$1"; }
-mkhash() { printf '%s' "$1" | sha256sum | cut -d' ' -f1; }
-lhost() { ip route get 1.1.1.1 2>/dev/null | awk '{print $7; exit}'; }
+mkhash() {
+  if command -v sha256sum &>/dev/null; then printf '%s' "$1" | sha256sum | cut -d' ' -f1
+  else printf '%s' "$1" | shasum -a 256 | cut -d' ' -f1
+  fi
+}
+if command -v ip &>/dev/null; then
+  lhost() { ip route get 1.1.1.1 2>/dev/null | awk '{print $7; exit}'; }
+else
+  lhost() { route -n get default 2>/dev/null | awk '/gateway/{print $2; exit}'; }
+fi
 
 _mantras=(
 "enumerate slowly. the box keeps its secrets in the details."
@@ -394,8 +439,6 @@ fi
 fi
 unset _mantra_file _mantra_today
 fi
-
-mkcd() { mkdir -p "$1" && cd "$1"; }
 
 xtract() {
 if [ -f "$1" ]; then
@@ -476,10 +519,9 @@ bindkey '^[[Z' reverse-menu-complete
 # NOTE: ^R is handled by fzf (sourced in TOOLING section)
 
 [ -f ~/.zshrc.local ] && source ~/.zshrc.local
-export PATH="/home/itz_4ura/.local/bin:$PATH"
 # opam (OCaml package manager)
 
-[[ ! -r '/home/itz_4ura/.opam/opam-init/init.zsh' ]] || source '/home/itz_4ura/.opam/opam-init/init.zsh' > /dev/null 2> /dev/null
+[[ ! -r "$HOME/.opam/opam-init/init.zsh" ]] || source "$HOME/.opam/opam-init/init.zsh" > /dev/null 2> /dev/null
 if command -v fnm &>/dev/null; then
 eval "$(fnm env --use-on-cd)"
 fi
@@ -489,14 +531,70 @@ if command -v pyenv &>/dev/null; then
 eval "$(pyenv init -)"
 fi
 
-# Created by pipx on 2026-10-19 19:28:51
-export PATH="$PATH:$HOME/.local/bin"
+# Local tools (pipx/opencode). `typeset -U path` above removes duplicates.
+export PATH="$HOME/.local/bin:$HOME/.opencode/bin:$PATH"
 
-# opencode
-export PATH=/home/itz_4ura/.opencode/bin:$PATH
+# Quick system helpers
+sysinfo() { fastfetch; }
+please() { sudo $(fc -ln -1); }  # rerun last command with sudo
+extract_here() { extract "$1"; }
+
+# Project jump (fzf) - searches common code locations
+proj() {
+  local base dirs hit
+  dirs=("$HOME/coding" "$HOME/Documents" "$HOME" "$HOME/.config")
+  hit=$(fd -H -t d -d 3 '^\.git$' "${dirs[@]}" 2>/dev/null | sed 's|/\.git/$||' | sort -u | fzf --prompt='proj ▸ ' --height=60% --reverse --preview 'eza --tree --level=2 --icons --color=always {} 2>/dev/null | head -120')
+  [ -n "$hit" ] && cd "$hit"
+}
+
+# C quick workflow (rawdog mode)
+_cpu_count() {
+  if command -v nproc &>/dev/null; then nproc
+  elif command -v sysctl &>/dev/null; then sysctl -n hw.ncpu 2>/dev/null
+  else getconf _NPROCESSORS_ONLN 2>/dev/null || echo 2
+  fi
+}
+cb() { make -j"$(_cpu_count)" "$@"; }
+cr() { make run "$@"; }
+cdb() { 
+  if [ -f platformio.ini ]; then
+    pio run -t compiledb
+  elif [ -f CMakeLists.txt ]; then
+    cmake -S . -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON && ln -sf build/compile_commands.json .
+  else
+    echo "No platformio.ini or CMakeLists.txt found. For raw C, run: cref && cinit"
+  fi
+}
+
 
 # >>> starship >>>
-if command -v starship &>/dev/null; then
+# Opt-in only: by default the hybrid prompt above is used. Set
+# ZSH_USE_STARSHIP=1 in ~/.zshrc.local (or your environment) to switch.
+: "${ZSH_USE_STARSHIP:=0}"
+if [[ "$ZSH_USE_STARSHIP" == "1" ]] && command -v starship &>/dev/null; then
   eval "$(starship init zsh)"
 fi
 # <<< starship <<<
+
+# >>> white-room >>>
+# Compact accountability line on new interactive shells, at most every 15 minutes.
+case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac
+_wr_mtime() {
+  if _is_mac; then stat -f %m "$1" 2>/dev/null || echo 0
+  else stat -c %Y "$1" 2>/dev/null || echo 0
+  fi
+}
+if [[ $- == *i* ]] && command -v wr >/dev/null 2>&1; then
+  _wr_stamp="${XDG_RUNTIME_DIR:-/tmp}/wr-last-status-$(id -u)"
+  _wr_last=0
+  [[ -f "$_wr_stamp" ]] && _wr_last=$(_wr_mtime "$_wr_stamp")
+  if (( $(date +%s) - _wr_last > 900 )); then
+    _wr_line=$(wr status --short 2>/dev/null || true)
+    if [[ -n "$_wr_line" && "$_wr_line" != *"not initialized"* ]]; then
+      wr checkin 2>/dev/null || true
+      : > "$_wr_stamp" 2>/dev/null || true
+    fi
+  fi
+  unset _wr_stamp _wr_last _wr_line
+fi
+# <<< white-room <<<

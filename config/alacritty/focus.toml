@@ -1,0 +1,68 @@
+# Focus — warm charcoal, soft pastel accents
+# Minimal, calm, readable.
+
+[colors.primary]
+background = "#202221"
+foreground = "#E3E5E0"
+dim_foreground = "#B9BDB8"
+bright_foreground = "#ECEEE9"
+
+[colors.cursor]
+text = "#202221"
+cursor = "#A9C3A2"
+
+[colors.vi_mode_cursor]
+text = "#202221"
+cursor = "#D6C9A6"
+
+[colors.search.matches]
+foreground = "#202221"
+background = "#D6C9A6"
+
+[colors.search.focused_match]
+foreground = "#202221"
+background = "#A9C3A2"
+
+[colors.footer_bar]
+foreground = "#202221"
+background = "#B9BDB8"
+
+[colors.hints.start]
+foreground = "#202221"
+background = "#D6C9A6"
+
+[colors.hints.end]
+foreground = "#202221"
+background = "#B9BDB8"
+
+[colors.selection]
+text = "#E3E5E0"
+background = "#363A37"
+
+[colors.normal]
+black = "#3A3E3B"
+red = "#D8B0B0"
+green = "#A9C3A2"
+yellow = "#D6C9A6"
+blue = "#AFC4D4"
+magenta = "#C5BDD4"
+cyan = "#AECFC6"
+white = "#C8CCC6"
+
+[colors.bright]
+black = "#5E6561"
+red = "#E0BDBD"
+green = "#BBD3B4"
+yellow = "#E2D8B8"
+blue = "#C1D3E0"
+magenta = "#D3CCDF"
+cyan = "#C2DDD5"
+white = "#ECEEE9"
+
+[[colors.indexed_colors]]
+index = 16
+color = "#D9BEA8"
+
+[[colors.indexed_colors]]
+index = 17
+color = "#CFC8B8"

@@ -4,27 +4,27 @@
   <key>name</key><string>Starless</string>
   <key>settings</key><array>
     <dict><key>settings</key><dict>
-      <key>background</key><string>#1D2129</string>
-      <key>foreground</key><string>#EAF0FA</string>
-      <key>caret</key><string>#64B5FF</string>
-      <key>selection</key><string>#334056</string>
-      <key>lineHighlight</key><string>#262F3D</string>
-      <key>gutterForeground</key><string>#566176</string>
+      <key>background</key><string>#202221</string>
+      <key>foreground</key><string>#E3E5E0</string>
+      <key>caret</key><string>#AFC4D4</string>
+      <key>selection</key><string>#363A37</string>
+      <key>lineHighlight</key><string>#2A2D2B</string>
+      <key>gutterForeground</key><string>#7C827E</string>
     </dict></dict>
-    <dict><key>name</key><string>Comment</string><key>scope</key><string>comment,punctuation.definition.comment</string><key>settings</key><dict><key>foreground</key><string>#6C7A92</string><key>fontStyle</key><string>italic</string></dict></dict>
-    <dict><key>name</key><string>String</string><key>scope</key><string>string</string><key>settings</key><dict><key>foreground</key><string>#97D4A6</string></dict></dict>
-    <dict><key>name</key><string>Number Constant</string><key>scope</key><string>constant.numeric,constant.language,constant.character</string><key>settings</key><dict><key>foreground</key><string>#C7A6FF</string></dict></dict>
-    <dict><key>name</key><string>Keyword</string><key>scope</key><string>keyword,storage.type,storage.modifier</string><key>settings</key><dict><key>foreground</key><string>#64B5FF</string></dict></dict>
-    <dict><key>name</key><string>Function</string><key>scope</key><string>entity.name.function,variable.function,support.function</string><key>settings</key><dict><key>foreground</key><string>#F5C46F</string></dict></dict>
-    <dict><key>name</key><string>Type</string><key>scope</key><string>entity.name.type,entity.name.class,support.type,support.class</string><key>settings</key><dict><key>foreground</key><string>#79D7E3</string></dict></dict>
-    <dict><key>name</key><string>Variable</string><key>scope</key><string>variable,meta.parameter</string><key>settings</key><dict><key>foreground</key><string>#EAF0FA</string></dict></dict>
-    <dict><key>name</key><string>Property</string><key>scope</key><string>variable.other.property,variable.other.member,support.variable.property</string><key>settings</key><dict><key>foreground</key><string>#8FBCE6</string></dict></dict>
-    <dict><key>name</key><string>Operator Punctuation</string><key>scope</key><string>keyword.operator,punctuation</string><key>settings</key><dict><key>foreground</key><string>#B8C4D6</string></dict></dict>
-    <dict><key>name</key><string>Tag</string><key>scope</key><string>entity.name.tag,punctuation.definition.tag</string><key>settings</key><dict><key>foreground</key><string>#64B5FF</string></dict></dict>
-    <dict><key>name</key><string>Attribute</string><key>scope</key><string>entity.other.attribute-name</string><key>settings</key><dict><key>foreground</key><string>#EBCB8B</string></dict></dict>
-    <dict><key>name</key><string>Invalid</string><key>scope</key><string>invalid,invalid.illegal</string><key>settings</key><dict><key>foreground</key><string>#FF869A</string></dict></dict>
-    <dict><key>name</key><string>Diff Added</string><key>scope</key><string>markup.inserted,diff.inserted</string><key>settings</key><dict><key>foreground</key><string>#97D4A6</string></dict></dict>
-    <dict><key>name</key><string>Diff Removed</string><key>scope</key><string>markup.deleted,diff.deleted</string><key>settings</key><dict><key>foreground</key><string>#FF869A</string></dict></dict>
-    <dict><key>name</key><string>Diff Changed</string><key>scope</key><string>markup.changed,diff.changed</string><key>settings</key><dict><key>foreground</key><string>#EBCB8B</string></dict></dict>
+    <dict><key>name</key><string>Comment</string><key>scope</key><string>comment,punctuation.definition.comment</string><key>settings</key><dict><key>foreground</key><string>#7C827E</string><key>fontStyle</key><string>italic</string></dict></dict>
+    <dict><key>name</key><string>String</string><key>scope</key><string>string</string><key>settings</key><dict><key>foreground</key><string>#A9C3A2</string></dict></dict>
+    <dict><key>name</key><string>Number Constant</string><key>scope</key><string>constant.numeric,constant.language,constant.character</string><key>settings</key><dict><key>foreground</key><string>#C5BDD4</string></dict></dict>
+    <dict><key>name</key><string>Keyword</string><key>scope</key><string>keyword,storage.type,storage.modifier</string><key>settings</key><dict><key>foreground</key><string>#AFC4D4</string></dict></dict>
+    <dict><key>name</key><string>Function</string><key>scope</key><string>entity.name.function,variable.function,support.function</string><key>settings</key><dict><key>foreground</key><string>#D6C9A6</string></dict></dict>
+    <dict><key>name</key><string>Type</string><key>scope</key><string>entity.name.type,entity.name.class,support.type,support.class</string><key>settings</key><dict><key>foreground</key><string>#AECFC6</string></dict></dict>
+    <dict><key>name</key><string>Variable</string><key>scope</key><string>variable,meta.parameter</string><key>settings</key><dict><key>foreground</key><string>#E3E5E0</string></dict></dict>
+    <dict><key>name</key><string>Property</string><key>scope</key><string>variable.other.property,variable.other.member,support.variable.property</string><key>settings</key><dict><key>foreground</key><string>#C1D3E0</string></dict></dict>
+    <dict><key>name</key><string>Operator Punctuation</string><key>scope</key><string>keyword.operator,punctuation</string><key>settings</key><dict><key>foreground</key><string>#B9BDB8</string></dict></dict>
+    <dict><key>name</key><string>Tag</string><key>scope</key><string>entity.name.tag,punctuation.definition.tag</string><key>settings</key><dict><key>foreground</key><string>#AFC4D4</string></dict></dict>
+    <dict><key>name</key><string>Attribute</string><key>scope</key><string>entity.other.attribute-name</string><key>settings</key><dict><key>foreground</key><string>#D9BEA8</string></dict></dict>
+    <dict><key>name</key><string>Invalid</string><key>scope</key><string>invalid,invalid.illegal</string><key>settings</key><dict><key>foreground</key><string>#D8B0B0</string></dict></dict>
+    <dict><key>name</key><string>Diff Added</string><key>scope</key><string>markup.inserted,diff.inserted</string><key>settings</key><dict><key>foreground</key><string>#A9C3A2</string></dict></dict>
+    <dict><key>name</key><string>Diff Removed</string><key>scope</key><string>markup.deleted,diff.deleted</string><key>settings</key><dict><key>foreground</key><string>#D8B0B0</string></dict></dict>
+    <dict><key>name</key><string>Diff Changed</string><key>scope</key><string>markup.changed,diff.changed</string><key>settings</key><dict><key>foreground</key><string>#D6C9A6</string></dict></dict>
   </array>
 </dict></plist>

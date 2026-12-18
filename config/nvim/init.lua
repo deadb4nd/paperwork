@@ -19,11 +19,8 @@ end
 require("remaps.remaps")
 require("lazy-settings")
 require("display-settings")
+require("transparent") -- re-apply transparent backgrounds after every colorscheme
 require("after.plugins")
-
--- Catppuccin Mocha Blue
--- vim.cmd.colorscheme("catppuccin-mocha")
-vim.cmd.colorscheme("starless")
 
 -- Formatting is handled by conform.nvim (format_on_save). Keep Neoformat only for manual use.
 
@@ -36,10 +33,4 @@ vim.filetype.add({
 		eex = "eelixir",
 	},
 })
-
-local function set_visual()
-	vim.api.nvim_set_hl(0, "Visual", { bg = "#585b70" })
-end
-
-set_visual()
-vim.api.nvim_create_autocmd("ColorScheme", { callback = set_visual })
+vim.cmd.colorscheme("hybrid")

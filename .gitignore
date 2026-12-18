@@ -6,3 +6,9 @@ Thumbs.db
 .bak
 *.bak
 *.bak.*
+__pycache__/
+*.pyc
+out_scan.txt
+
+# Third-party clone; keep local only (56 MB, not needed by the config)
+config/alacritty/themes/

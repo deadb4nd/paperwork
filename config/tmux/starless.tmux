@@ -1,4 +1,4 @@
-# Starless — 0xSxtrless terminal identity
+# Focus — 0xSxtrless terminal identity
 # OneDark-rooted graphite, cobalt signature, calm professional contrast.
 
 # ── Core ───────────────────────────────────────────────────────────────
@@ -72,42 +72,42 @@ if-shell -b 'command -v wl-copy >/dev/null' \
   "bind -T copy-mode-vi y send -X copy-pipe-and-cancel 'wl-copy'; bind -T copy-mode-vi Enter send -X copy-pipe-and-cancel 'wl-copy'" \
   "bind -T copy-mode-vi y send -X copy-pipe-and-cancel 'xclip -in -selection clipboard'; bind -T copy-mode-vi Enter send -X copy-pipe-and-cancel 'xclip -in -selection clipboard'"
 
-# ── Starless palette ───────────────────────────────────────────────────
-# bg0 #1D2129  bg1 #232A35  bg2 #2A3342  bg3 #343F52
-# fg  #EAF0FA  dim #B8C4D6  mute #6C7A92
-# cobalt #64B5FF  ice #79D7E3  sage #97D4A6  amber #EBCB8B  lavender #C7A6FF  rose #FF869A
+# ── Focus palette ───────────────────────────────────────────────────
+# bg0 #202221  bg1 #272A28  bg2 #2E3230  bg3 #3A3E3B
+# fg  #E3E5E0  dim #B9BDB8  mute #7C827E
+# cobalt #AFC4D4  ice #AECFC6  sage #A9C3A2  amber #D6C9A6  lavender #C5BDD4  rose #D8B0B0
 
 set -g pane-border-lines single
-set -g pane-border-style "fg=#343F52"
-set -g pane-active-border-style "fg=#64B5FF"
+set -g pane-border-style "fg=#3A3E3B"
+set -g pane-active-border-style "fg=#AFC4D4"
 set -g pane-border-indicators colour
-set -g display-panes-colour "#343F52"
-set -g display-panes-active-colour "#64B5FF"
+set -g display-panes-colour "#3A3E3B"
+set -g display-panes-active-colour "#AFC4D4"
 
 set -g status on
 set -g status-position bottom
 set -g status-justify left
 set -g status-left-length 80
 set -g status-right-length 120
-set -g status-style "fg=#B8C4D6,bg=#1D2129"
-set -g message-style "fg=#1D2129,bg=#64B5FF,bold"
-set -g message-command-style "fg=#EBCB8B,bg=#232A35"
-set -g mode-style "fg=#EAF0FA,bg=#334056"
-set -g clock-mode-colour "#64B5FF"
-set -g popup-border-style "fg=#343F52"
-set -g popup-style "fg=#EAF0FA,bg=#232A35"
+set -g status-style "fg=#B9BDB8,bg=#202221"
+set -g message-style "fg=#202221,bg=#AFC4D4,bold"
+set -g message-command-style "fg=#D6C9A6,bg=#272A28"
+set -g mode-style "fg=#E3E5E0,bg=#363A37"
+set -g clock-mode-colour "#AFC4D4"
+set -g popup-border-style "fg=#3A3E3B"
+set -g popup-style "fg=#E3E5E0,bg=#272A28"
 
-set -g status-left "#[fg=#64B5FF,bold]▸ #[fg=#EAF0FA,bold]0xSxtrless #[fg=#343F52]│ #[fg=#64B5FF]#S #[fg=#343F52]│ "
+set -g status-left "#[fg=#AFC4D4,bold]▸ #[fg=#E3E5E0,bold]0xSxtrless #[fg=#3A3E3B]│ #[fg=#AFC4D4]#S #[fg=#3A3E3B]│ "
 set -g window-status-separator ""
-set -g window-status-format "#[fg=#6C7A92,bg=#1D2129] #I #[fg=#B8C4D6]#W "
-set -g window-status-current-format "#[fg=#1D2129,bg=#64B5FF,bold] #I #[fg=#1D2129,bg=#64B5FF,bold]#W #[fg=#64B5FF,bg=#1D2129]"
-set -g status-right "#[fg=#343F52]│ #[fg=#6C7A92]#{pane_current_path} #[fg=#343F52]│ #[fg=#6C7A92]%a #[fg=#B8C4D6]%d %b #[fg=#EAF0FA,bold]%H:%M "
+set -g window-status-format "#[fg=#7C827E,bg=#202221] #I #[fg=#B9BDB8]#W "
+set -g window-status-current-format "#[fg=#202221,bg=#AFC4D4,bold] #I #[fg=#202221,bg=#AFC4D4,bold]#W #[fg=#AFC4D4,bg=#202221]"
+set -g status-right "#[fg=#3A3E3B]│ #[fg=#7C827E]#{pane_current_path} #[fg=#3A3E3B]│ #[fg=#7C827E]%a #[fg=#B9BDB8]%d %b #[fg=#E3E5E0,bold]%H:%M "
 
 # Prefix indicator
-set -g @prefix_highlight_fg "#1D2129"
-set -g @prefix_highlight_bg "#EBCB8B"
+set -g @prefix_highlight_fg "#202221"
+set -g @prefix_highlight_bg "#D6C9A6"
 set -g @prefix_highlight_show_copy_mode on
-set -g @prefix_highlight_copy_mode_attr "fg=#1D2129,bg=#79D7E3,bold"
+set -g @prefix_highlight_copy_mode_attr "fg=#202221,bg=#AECFC6,bold"
 set -g @prefix_highlight_prefix_prompt "CMD"
 set -g @prefix_highlight_copy_prompt "COPY"
 

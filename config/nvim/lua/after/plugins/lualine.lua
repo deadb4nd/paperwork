@@ -1,47 +1,49 @@
--- Starless lualine — clean, professional, cobalt as the only loud signal.
+-- Lualine — quiet, near-monochrome. Only the mode pill carries a soft accent.
 return {
 	{
 		"nvim-lualine/lualine.nvim",
 		event = "VeryLazy",
 		dependencies = { "nvim-tree/nvim-web-devicons" },
 		config = function()
+			local c = require("palette").get()
 			local p = {
-				bg0 = "#1D2129",
-				bg1 = "#232A35",
-				bg2 = "#2A3342",
-				bg3 = "#343F52",
-				fg = "#EAF0FA",
-				dim = "#B8C4D6",
-				muted = "#6C7A92",
-				cobalt = "#64B5FF",
-				ice = "#79D7E3",
-				sage = "#97D4A6",
-				amber = "#EBCB8B",
-				lavender = "#C7A6FF",
-				rose = "#FF869A",
+				bg0 = c.bg0,
+				bg1 = c.bg1,
+				bg2 = c.bg2,
+				fg = c.fg,
+				dim = c.light_grey,
+				muted = c.grey,
+				sage = c.green,
+				sand = c.yellow,
+				rose = c.red,
+				blue = c.blue,
 			}
 
-			local starless = {
+			-- Transparent theme: no section backgrounds, so the statusline
+			-- inherits the terminal's transparency. Mode keeps its accent via
+			-- the foreground instead of a solid pill (dark-on-transparent text
+			-- would be unreadable).
+			local theme = {
 				normal = {
-					a = { fg = p.bg0, bg = p.cobalt, gui = "bold" },
-					b = { fg = p.fg, bg = p.bg2 },
-					c = { fg = p.dim, bg = p.bg1 },
+					a = { fg = p.sage, bg = "NONE", gui = "bold" },
+					b = { fg = p.dim, bg = "NONE" },
+					c = { fg = p.dim, bg = "NONE" },
 				},
-				insert = { a = { fg = p.bg0, bg = p.sage, gui = "bold" } },
-				visual = { a = { fg = p.bg0, bg = p.lavender, gui = "bold" } },
-				replace = { a = { fg = p.bg0, bg = p.rose, gui = "bold" } },
-				command = { a = { fg = p.bg0, bg = p.amber, gui = "bold" } },
-				terminal = { a = { fg = p.bg0, bg = p.ice, gui = "bold" } },
+				insert = { a = { fg = p.blue, bg = "NONE", gui = "bold" } },
+				visual = { a = { fg = p.sand, bg = "NONE", gui = "bold" } },
+				replace = { a = { fg = p.rose, bg = "NONE", gui = "bold" } },
+				command = { a = { fg = p.blue, bg = "NONE", gui = "bold" } },
+				terminal = { a = { fg = p.cyan, bg = "NONE", gui = "bold" } },
 				inactive = {
-					a = { fg = p.muted, bg = p.bg1 },
-					b = { fg = p.muted, bg = p.bg1 },
-					c = { fg = p.muted, bg = p.bg1 },
+					a = { fg = p.muted, bg = "NONE" },
+					b = { fg = p.muted, bg = "NONE" },
+					c = { fg = p.muted, bg = "NONE" },
 				},
 			}
 
 			require("lualine").setup({
 				options = {
-					theme = starless,
+					theme = theme,
 					globalstatus = true,
 					component_separators = { left = "", right = "" },
 					section_separators = { left = "", right = "" },
@@ -50,18 +52,33 @@ return {
 				sections = {
 					lualine_a = { "mode" },
 					lualine_b = {
-						{ "branch", icon = "" },
-						{ "diff", symbols = { added = " ", modified = " ", removed = " " } },
+						{ "branch", icon = "", color = { fg = p.dim } },
+						{
+							"diff",
+							symbols = { added = "+", modified = "~", removed = "-" },
+							diff_color = {
+								added = { fg = p.dim },
+								modified = { fg = p.dim },
+								removed = { fg = p.dim },
+							},
+						},
 					},
-					lualine_c = { { "filename", path = 1, symbols = { modified = " ●", readonly = "  ", unnamed = "[scratch]" } } },
+					lualine_c = { { "filename", path = 1, color = { fg = p.dim }, symbols = { modified = " ●", readonly = "  ", unnamed = "[scratch]" } } },
 					lualine_x = {
-						{ "diagnostics", symbols = { error = " ", warn = " ", info = " ", hint = " " } },
-						{ "filetype", icon_only = false },
-						"encoding",
-						"fileformat",
+						{
+							"diagnostics",
+							symbols = { error = "E:", warn = "W:", info = "I:", hint = "H:" },
+							diagnostics_color = {
+								error = { fg = p.rose },
+								warn = { fg = p.sand },
+								info = { fg = p.blue },
+								hint = { fg = p.muted },
+							},
+						},
+						{ "filetype", icon_only = false, color = { fg = p.muted } },
 					},
-					lualine_y = { "progress" },
-					lualine_z = { "location" },
+					lualine_y = { { "progress", color = { fg = p.muted } } },
+					lualine_z = { { "location", color = { fg = p.dim } } },
 				},
 				inactive_sections = {
 					lualine_c = { { "filename", path = 1 } },

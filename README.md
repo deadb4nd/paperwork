@@ -103,8 +103,16 @@ git push
 ## Notes
 
 - **Secrets are not included** (tokens, cookies, credentials, app caches, browser profiles, etc.).
-- `.gitignore` excludes common junk (`.DS_Store`, swap files, backup files).
+- `.gitignore` excludes common junk (`.DS_Store`, swap files, backups, `__pycache__`, scan output).
 - This is a curated config set (not a blind copy of all `~/.config`), to avoid machine-specific bloat and sensitive data.
 - `nvim` is stored as plain files in this repo (no embedded `.git` history).
-- Some shell settings may be OS-specific (Linux/macOS). If needed, guard platform-specific bits in `.zshrc` with OS checks.
+- `.zshrc` works on both Linux and macOS: GNU-only tools (`nproc`, `stat -c`,
+  `sha256sum`, `ss`, `ip`, `nc -p`, `xdg-open`) have macOS fallbacks. The
+  hybrid prompt is the default; set `ZSH_USE_STARSHIP=1` in `~/.zshrc.local` to
+  opt into starship instead.
+- `~/.zshrc.local` is intentionally **not** tracked — keep machine-only
+  exports there (e.g. API keys, local paths, `ZSH_USE_STARSHIP=1`).
+- Transparency is set up across Neovim, lualine, tmux and Alacritty. On macOS
+  use Alacritty/Kitty/iTerm2 with a transparent background enabled; the
+  configs only control what the apps paint.
 - Existing files are never deleted without backup; backups go to `~/.config-backups/`.

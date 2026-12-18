@@ -1,24 +1,23 @@
-# Catppuccin Mocha Blue — Alacritty
-# Based on https://github.com/catppuccin/alacritty
+# Hybrid — matched to the Neovim colorscheme and ~/.zshrc palette
 
 [general]
-import = ["~/.config/alacritty/starless.toml"]
+import = ["~/.config/alacritty/hybrid.toml"]
 live_config_reload = true
 
 [window]
-opacity = 1
-startup_mode = "Maximized"
+opacity = 0.82
+startup_mode = "Windowed"
 dynamic_title = true
 dynamic_padding = true
-padding = { x = 14, y = 14 }
+padding = { x = 14, y = 12 }
 
 [font]
-size = 17.5
+size = 16.5
 normal = { family = "FiraCode Nerd Font Mono", style = "Regular" }
 bold = { family = "FiraCode Nerd Font Mono", style = "Bold" }
 italic = { family = "FiraCode Nerd Font Mono", style = "Italic" }
 bold_italic = { family = "FiraCode Nerd Font Mono", style = "Bold Italic" }
-offset = { x = 0, y = 1 }
+offset = { x = 0, y = 2 }
 
 [cursor]
 style = { shape = "Block", blinking = "Off" }

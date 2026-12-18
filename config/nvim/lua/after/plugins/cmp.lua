@@ -276,63 +276,72 @@ return {
 			})
 
 			local function set_cmp_hl()
-				-- Starless selection/menu colors.
-				local sel = { bg = "#64B5FF", fg = "#1D2129", bold = true }
+				-- Follow the active onedark style instead of hardcoding a theme.
+				local p = require("palette").get()
+				local sel = { bg = p.bg_blue, fg = p.bg0, bold = true }
 				vim.api.nvim_set_hl(0, "PmenuSel", sel)
 				vim.api.nvim_set_hl(0, "CmpSel", sel)
-				vim.api.nvim_set_hl(0, "Pmenu", { bg = "#232A35", fg = "#EAF0FA" })
-				vim.api.nvim_set_hl(0, "CmpPmenu", { bg = "#232A35", fg = "#EAF0FA" })
-				vim.api.nvim_set_hl(0, "CmpPmenuBorder", { fg = "#343F52", bg = "#232A35" })
-				vim.api.nvim_set_hl(0, "CmpSelBorder", { fg = "#64B5FF", bg = "#232A35" })
-				vim.api.nvim_set_hl(0, "CmpBorder", { fg = "#343F52", bg = "#232A35" })
-				vim.api.nvim_set_hl(0, "CmpDoc", { bg = "#232A35", fg = "#EAF0FA" })
-				vim.api.nvim_set_hl(0, "CmpDocBorder", { fg = "#343F52", bg = "#232A35" })
-				vim.api.nvim_set_hl(0, "CmpItemAbbr", { fg = "#EAF0FA", bg = "NONE" })
-				vim.api.nvim_set_hl(0, "CmpItemAbbrMatch", { fg = "#64B5FF", bold = true, bg = "NONE" })
-				vim.api.nvim_set_hl(0, "CmpItemAbbrMatchFuzzy", { fg = "#64B5FF", bold = true, bg = "NONE" })
-				vim.api.nvim_set_hl(0, "CmpItemMenu", { fg = "#6C7A92", bg = "NONE" })
-				vim.api.nvim_set_hl(0, "CmpItemAbbrDeprecated", { fg = "#6C7A92", strikethrough = true, bg = "NONE" })
+				vim.api.nvim_set_hl(0, "Pmenu", { bg = p.bg1, fg = p.fg })
+				vim.api.nvim_set_hl(0, "CmpPmenu", { bg = p.bg1, fg = p.fg })
+				vim.api.nvim_set_hl(0, "CmpPmenuBorder", { fg = p.bg3, bg = p.bg1 })
+				vim.api.nvim_set_hl(0, "CmpSelBorder", { fg = p.bg_blue, bg = p.bg1 })
+				vim.api.nvim_set_hl(0, "CmpBorder", { fg = p.bg3, bg = p.bg1 })
+				vim.api.nvim_set_hl(0, "CmpDoc", { bg = p.bg1, fg = p.fg })
+				vim.api.nvim_set_hl(0, "CmpDocBorder", { fg = p.bg3, bg = p.bg1 })
+				vim.api.nvim_set_hl(0, "CmpItemAbbr", { fg = p.fg, bg = "NONE" })
+				vim.api.nvim_set_hl(0, "CmpItemAbbrMatch", { fg = p.cyan, bold = true, bg = "NONE" })
+				vim.api.nvim_set_hl(0, "CmpItemAbbrMatchFuzzy", { fg = p.cyan, bold = true, bg = "NONE" })
+				vim.api.nvim_set_hl(0, "CmpItemMenu", { fg = p.light_grey, bg = "NONE" })
+				vim.api.nvim_set_hl(0, "CmpItemAbbrDeprecated", { fg = p.light_grey, strikethrough = true, bg = "NONE" })
 				-- Selected-row variants.
-				local sel_fg = { fg = "#1D2129", bold = true, bg = "NONE" }
-				local sel_match = { fg = "#1D2129", bold = true, bg = "NONE" }
+				local sel_fg = { fg = p.bg0, bold = true, bg = "NONE" }
+				local sel_match = { fg = p.bg0, bold = true, bg = "NONE" }
 				vim.api.nvim_set_hl(0, "CmpItemAbbrSelected", sel_fg)
 				vim.api.nvim_set_hl(0, "CmpItemAbbrMatchSelected", sel_match)
 				vim.api.nvim_set_hl(0, "CmpItemAbbrMatchFuzzySelected", sel_match)
-				vim.api.nvim_set_hl(0, "CmpItemMenuSelected", { fg = "#232A35", bg = "NONE" })
+				vim.api.nvim_set_hl(0, "CmpItemMenuSelected", { fg = p.bg0, bg = "NONE" })
 				vim.api.nvim_set_hl(0, "CmpItemKindSelected", sel_fg)
 
+				-- Mirrors onedark's own LSP kind colours.
 				local kind_colors = {
-					-- Starless: cobalt=keywords, amber=functions, ice=types,
-					-- sage=strings, lavender=constants, rose=special
-					Text = "#B8C4D6",
-					Method = "#F5C46F",
-					Function = "#F5C46F",
-					Constructor = "#79D7E3",
-					Field = "#8FBCE6",
-					Variable = "#EAF0FA",
-					Class = "#79D7E3",
-					Interface = "#79D7E3",
-					Module = "#79D7E3",
-					Property = "#8FBCE6",
-					Unit = "#C7A6FF",
-					Value = "#C7A6FF",
-					Enum = "#79D7E3",
-					Keyword = "#64B5FF",
-					Snippet = "#97D4A6",
-					Color = "#C7A6FF",
-					File = "#B8C4D6",
-					Reference = "#F5C46F",
-					Folder = "#B8C4D6",
-					EnumMember = "#C7A6FF",
-					Constant = "#C7A6FF",
-					Struct = "#79D7E3",
-					Event = "#EBCB8B",
-					Operator = "#B8C4D6",
-					TypeParameter = "#79D7E3",
+					Array = p.yellow,
+					Boolean = p.orange,
+					Class = p.yellow,
+					Color = p.green,
+					Constant = p.orange,
+					Constructor = p.blue,
+					Enum = p.purple,
+					EnumMember = p.yellow,
+					Event = p.yellow,
+					Field = p.purple,
+					File = p.blue,
+					Folder = p.orange,
+					Function = p.blue,
+					Interface = p.green,
+					Key = p.cyan,
+					Keyword = p.cyan,
+					Method = p.blue,
+					Module = p.orange,
+					Namespace = p.red,
+					Null = p.grey,
+					Number = p.orange,
+					Object = p.red,
+					Operator = p.red,
+					Package = p.yellow,
+					Property = p.cyan,
+					Reference = p.orange,
+					Snippet = p.red,
+					String = p.green,
+					Struct = p.purple,
+					Text = p.light_grey,
+					TypeParameter = p.red,
+					Unit = p.green,
+					Value = p.orange,
+					Variable = p.purple,
 				}
 				for kind, color in pairs(kind_colors) do
 					vim.api.nvim_set_hl(0, "CmpItemKind" .. kind, { fg = color, bg = "NONE" })
-					vim.api.nvim_set_hl(0, "CmpItemKind" .. kind .. "Selected", { fg = "#1D2129", bold = true, bg = "NONE" })
+					vim.api.nvim_set_hl(0, "CmpItemKind" .. kind .. "Selected", { fg = p.bg0, bold = true, bg = "NONE" })
 				end
 			end
 			set_cmp_hl()
@@ -658,6 +667,25 @@ return {
 
 			-- ── Servers ───────────────────────────────────────────────────
 			local servers = {
+				clangd = {
+					cmd = {
+						"clangd",
+						"--background-index",
+						"--clang-tidy",
+						"--header-insertion=iwyu",
+						"--completion-style=detailed",
+						"--function-arg-placeholders",
+						"--fallback-style=llvm",
+						"--offset-encoding=utf-16",
+					},
+					init_options = {
+						usePlaceholders = true,
+						completeUnimported = true,
+						clangdFileStatus = true,
+					},
+					capabilities = { offsetEncoding = { "utf-16" } },
+					filetypes = { "c", "cpp", "objc", "objcpp", "cuda", "proto" },
+				},
 				bashls = {
 					filetypes = { "bash", "sh", "zsh" },
 					settings = {
@@ -762,7 +790,8 @@ return {
 			ensure_installed = vim.tbl_map(function(s)
 				return mason_name[s] or s
 			end, ensure_installed)
-			vim.list_extend(ensure_installed, { "stylua", "gofumpt", "goimports", "ruff" })
+			-- Also ensure formatters (best-effort). shfmt is nice for shell/pentest scripts.
+			vim.list_extend(ensure_installed, { "stylua", "gofumpt", "goimports", "ruff", "clang-format", "shfmt" })
 			require("mason-tool-installer").setup({ ensure_installed = ensure_installed })
 
 			require("mason-lspconfig").setup({ automatic_enable = false })

@@ -27,6 +27,14 @@ return {
 					python = { "ruff_organize_imports", "ruff_format" },
 					-- Lua
 					lua = { "stylua" },
+					-- C/C++
+					c = { "clang_format" },
+					cpp = { "clang_format" },
+					objc = { "clang_format" },
+					objcpp = { "clang_format" },
+					-- Shell
+					sh = { "shfmt" },
+					bash = { "shfmt" },
 					-- Config/docs you likely still touch
 					json = { "prettier" },
 					jsonc = { "prettier" },

@@ -1,15 +1,10 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
-# Softer, less "pill bg" heavy prompt - still colorful, but easier on eyes.
+# Minimal unixporn-ish prompt (hybrid/catppuccin blend)
 format = """
-[╭─](fg:surface2)\
-[ $username](fg:lavender)\
-[ 󰉋 ](fg:overlay1)\
-[$directory](fg:blue)\
-[$git_branch$git_status](fg:yellow)\
-[$conda](fg:sapphire)\
-$line_break\
-[╰─](fg:surface2)$character """
+[┌](fg:surface2) [$username](fg:mauve)[::](fg:surface2)[$directory](fg:blue)[$git_branch$git_status](fg:yellow)[$python$nodejs$rust$golang$lua](fg:green)
+[└](fg:surface2)$character"""
+add_newline = true
 
 palette = 'starless'
 
@@ -46,10 +41,11 @@ style_root = "fg:red bold"
 format = '[$user]($style)'
 
 [directory]
-style = "fg:blue"
-format = "[$path ]($style)"
+style = "fg:blue bold"
+format = "[$path]($style) "
 truncation_length = 3
 truncation_symbol = "…/"
+read_only = " 󰌾"
 
 [directory.substitutions]
 "Documents" = "󰈙 "
@@ -141,44 +137,39 @@ disabled = true
 disabled = false
 success_symbol = '[❯](bold fg:green)'
 error_symbol = '[❯](bold fg:red)'
-vimcmd_symbol = '[❮](bold fg:green)'
-vimcmd_replace_one_symbol = '[❮](bold fg:lavender)'
-vimcmd_replace_symbol = '[❮](bold fg:lavender)'
+vimcmd_symbol = '[❮](bold fg:blue)'
+vimcmd_replace_one_symbol = '[❮](bold fg:mauve)'
+vimcmd_replace_symbol = '[❮](bold fg:mauve)'
 vimcmd_visual_symbol = '[❮](bold fg:yellow)'
 
 [cmd_duration]
-show_milliseconds = true
-format = " in $duration "
-style = "bg:lavender"
 disabled = true
-show_notifications = true
-min_time_to_notify = 45000
 
 [palettes.starless]
-# Mapped from ~/.config/nvim/lua/starless.lua
-rosewater = "#F5C46F"
-flamingo  = "#FF869A"
-pink      = "#C7A6FF"
-mauve     = "#C7A6FF"
-red       = "#FF869A"
-maroon    = "#FF869A"
-peach     = "#F5C46F"
-yellow    = "#EBCB8B"
-green     = "#97D4A6"
-teal      = "#79D7E3"
-sky       = "#79D7E3"
-sapphire  = "#8FBCE6"
-blue      = "#64B5FF"
-lavender  = "#C7A6FF"
-text      = "#EAF0FA"
-subtext1  = "#B8C4D6"
-subtext0  = "#B8C4D6"
-overlay2  = "#6C7A92"
-overlay1  = "#566176"
-overlay0  = "#566176"
-surface2  = "#343F52"
-surface1  = "#313C4F"
-surface0  = "#2A3342"
-base      = "#1D2129"
-mantle    = "#232A35"
-crust     = "#1D2129"
+# kept name "starless" to avoid touching format refs; colors are now Focus palette
+rosewater = "#D9BEA8"
+flamingo = "#D8B0B0"
+pink = "#C5BDD4"
+mauve = "#C5BDD4"
+red = "#D8B0B0"
+maroon = "#D8B0B0"
+peach = "#D9BEA8"
+yellow = "#D6C9A6"
+green = "#A9C3A2"
+teal = "#AECFC6"
+sky = "#AECFC6"
+sapphire = "#AFC4D4"
+blue = "#AFC4D4"
+lavender = "#C5BDD4"
+text = "#E3E5E0"
+subtext1 = "#B9BDB8"
+subtext0 = "#A7ACA7"
+overlay2 = "#7C827E"
+overlay1 = "#6E7571"
+overlay0 = "#5E6561"
+surface2 = "#4A504D"
+surface1 = "#3A3E3B"
+surface0 = "#2E3230"
+base = "#202221"
+mantle = "#1C1E1D"
+crust = "#181A19"

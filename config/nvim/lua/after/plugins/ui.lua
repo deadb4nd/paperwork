@@ -31,21 +31,23 @@ return {
 	{
 		"rcarriga/nvim-notify",
 		event = "VeryLazy",
-		opts = {
-			background_colour = "#1D2129",
-			render = "compact",
-			stages = "fade_in_slide_out",
-			timeout = 2500,
-			max_width = 64,
-			top_down = true,
-			icons = {
-				ERROR = "󰅙",
-				WARN = "󰀪",
-				INFO = "󰋽",
-				DEBUG = "󰃤",
-				TRACE = "󰃣",
-			},
-		},
+		opts = function()
+			return {
+				background_colour = require("palette").get().bg0,
+				render = "compact",
+				stages = "fade_in_slide_out",
+				timeout = 2500,
+				max_width = 64,
+				top_down = true,
+				icons = {
+					ERROR = "󰅙",
+					WARN = "󰀪",
+					INFO = "󰋽",
+					DEBUG = "󰃤",
+					TRACE = "󰃣",
+				},
+			}
+		end,
 		config = function(_, opts)
 			local notify = require("notify")
 			notify.setup(opts)

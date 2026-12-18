@@ -1,10 +1,10 @@
 vim.opt.termguicolors = true
 vim.opt.ttyfast = true
 vim.g.have_nerd_font = true
-vim.opt.guicursor = "n-v-c:block"
+vim.opt.guicursor = "n-v-c:block,i-ci-ve:ver25,r-cr:hor20,o:hor50"
 vim.opt.nu = true
 vim.opt.relativenumber = true
-vim.opt.numberwidth = 3
+vim.opt.numberwidth = 4
 vim.opt.tabstop = 4
 vim.opt.softtabstop = 4
 vim.opt.shiftwidth = 4
@@ -50,18 +50,18 @@ vim.fn.mkdir(vim.fn.stdpath("data") .. "/undodir", "p") -- ensure dir exists
 vim.opt.hlsearch = false
 vim.opt.scrolloff = 8
 vim.opt.sidescrolloff = 8
-vim.opt.signcolumn = "yes:2"
+vim.opt.signcolumn = "yes:1"
 vim.opt.updatetime = 100
-vim.opt.colorcolumn = "100"
+vim.opt.colorcolumn = "0"
 vim.opt.shortmess:append("sI")
 vim.opt.pumblend       = 0
 vim.opt.winblend       = 0
-vim.opt.pumheight      = 12 -- cap the completion menu so it never towers over the screen
-vim.opt.pumwidth       = 40 -- wide enough for LSP signatures, before it starts re-wrapping
+vim.opt.pumheight      = 10 -- keep completion menu small
+vim.opt.pumwidth       = 40
 vim.opt.showmode       = false -- mode is already on the lualine statusline
 vim.opt.splitkeep      = "screen" -- don't let split resizes scroll the viewport
-vim.opt.cursorlineopt  = "number,line" -- highlight line + number, but not whole block
-vim.opt.smoothscroll   = true -- page-up/down slides instead of jumping (0.12 feature)
+vim.opt.cursorlineopt  = "number" -- keep focus on location, not a full bar
+vim.opt.smoothscroll   = true
 vim.opt.winborder      = "rounded" -- default border for every floating window
 vim.opt.helpheight     = 12
 
@@ -78,7 +78,7 @@ vim.opt.foldexpr       = "v:lua.vim.treesitter.foldexpr()"
 vim.opt.foldlevel      = 99 -- start with everything unfolded
 vim.opt.foldlevelstart = 99
 vim.opt.foldenable     = true
-vim.opt.foldcolumn     = "1"
+vim.opt.foldcolumn     = "0" -- keep gutter quiet; folds still work
 vim.opt.fillchars      = {
 	eob       = " ",
 	fold      = " ",
