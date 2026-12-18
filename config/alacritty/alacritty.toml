@@ -5,9 +5,11 @@ import = ["~/.config/alacritty/hybrid.toml"]
 live_config_reload = true
 
 [window]
-opacity = 0.82
+opacity = 0.77
 startup_mode = "Windowed"
+decorations = "None"
 dynamic_title = true
+blur = true
 dynamic_padding = true
 padding = { x = 14, y = 12 }
 

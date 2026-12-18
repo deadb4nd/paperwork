@@ -3,7 +3,7 @@
 -- calls require('focus').apply(), so forcing it just clears all highlights.
 
 function ColorMyPencils(color)
-	color = color or "hybrid"
+	color = color or "tokyonight-storm"
 	vim.cmd.colorscheme(color)
 end
 
@@ -24,7 +24,7 @@ return {
 		priority = 1000,
 		opts = {},
 		config = function()
-			ColorMyPencils("hybrid")
+			ColorMyPencils("tokyonight-storm")
 		end,
 	},
 }
