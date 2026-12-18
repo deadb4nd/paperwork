@@ -33,4 +33,4 @@ vim.filetype.add({
 		eex = "eelixir",
 	},
 })
-vim.cmd.colorscheme("hybrid")
+vim.cmd.colorscheme("tokyonight-storm")
